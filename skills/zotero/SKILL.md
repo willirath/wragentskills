@@ -1,6 +1,6 @@
 ---
 name: zotero
-description: Search, browse, and read citations from the user's local Zotero 7 library via its built-in HTTP API at http://localhost:23119. Use whenever the user asks about their papers, references, citations, bibliography, library, tags, collections, or PDFs they've saved — including phrasings like "find papers about X", "list my tags", "what's in collection Y", "give me the BibTeX for Z", "open the PDF of paper W", "what does my library say about topic X", or follow-ups that require scanning titles, abstracts, or PDF full text in their reference manager. Returns structured metadata, formatted citations (BibTeX, BibLaTeX, CSL-JSON, RIS, or any CSL style), and local filesystem paths to bundled PDFs that you can then read with the Read tool.
+description: Search, browse, and read citations from the user's local Zotero 7 library via its built-in HTTP API at http://localhost:23119. Use whenever the user asks about their papers, references, citations, bibliography, library, tags, collections, or PDFs they've saved — including phrasings like "find papers about X", "list my tags", "what's in collection Y", "give me the BibTeX for Z", "open the PDF of paper W", "what does my library say about topic X", or follow-ups that require scanning titles, abstracts, or PDF full text in their reference manager. Returns structured metadata, formatted citations (BibTeX, BibLaTeX, CSL-JSON, RIS, or any CSL style), and local filesystem paths to bundled PDFs that the agent can then open and read directly.
 compatibility: Requires Zotero 7 running locally with the API enabled (Settings → Advanced → "Allow other applications on this computer to communicate with Zotero"). Needs python3 (stdlib only) on PATH.
 ---
 
@@ -39,7 +39,7 @@ Subcommands:
 
 - **`search QUERY`** — full-text search by default (`--mode everything` covers titles, abstracts, AND indexed PDF contents). Returns a slim JSON list per hit: `key, itemType, title, creators, year, publication, DOI, url, abstract, tags, collections, numChildren, attachment{key,contentType,size}`. Flags: `--mode {everything,titleCreatorYear}`, `--limit N` (default 50; `0` = all), `--collection KEY`, `--tag T` (repeatable, AND), `--type TYPE`, `--full` (raw Zotero JSON).
 - **`get KEY`** — fetch one item. `--bib --style apa` adds an HTML-formatted citation. `--full` for raw JSON.
-- **`children KEY`** — list child notes/attachments of an item. Each attachment record includes `path` (the local file path, ready to feed to Read).
+- **`children KEY`** — list child notes/attachments of an item. Each attachment record includes `path` (the local file path, ready to open directly).
 - **`tags`** — TSV `count<TAB>tag`, sorted by count desc. Optional `--prefix`, `--contains`, `--min-count N`.
 - **`collections`** — TSV `count<TAB>key<TAB>name<TAB>parent`.
 - **`pdf KEY`** — print the local filesystem path of the PDF for `KEY`. `KEY` may be the parent item (resolves to its first PDF child) or an attachment key directly. `--all` prints every PDF under the parent (one per line).
@@ -81,10 +81,10 @@ Run a search at a generous `--limit`, read the JSON, and decide which items dese
 
 ```bash
 PDF=$(python3 scripts/zot.py pdf 7UFI6E7S)
-# Then in Claude: Read "$PDF"
+# then open "$PDF" with whichever file-reading capability the host agent has
 ```
 
-Use the Read tool on the printed path. Zotero stores PDFs locally under `~/Zotero/storage/<attachmentKey>/`, so reads are instant. If `pdf` exits with "No PDF attachment found", the item has no PDF (e.g. a webpage snapshot or note); fall back to the item's `url` field.
+Open the printed path directly. Zotero stores PDFs locally under `~/Zotero/storage/<attachmentKey>/`, so reads are instant. If `pdf` exits with "No PDF attachment found", the item has no PDF (e.g. a webpage snapshot or note); fall back to the item's `url` field.
 
 ### Generate a bibliography
 
@@ -102,7 +102,7 @@ End-to-end pattern for "find papers about X and pull a specific result Y from th
 
 1. `python3 scripts/zot.py search "X" --limit 30 --mode everything` — get candidates.
 2. Scan the returned `title` + `abstract` fields. Drop irrelevant hits.
-3. For each remaining candidate: `python3 scripts/zot.py pdf <key>` → Read the file → look for Y.
+3. For each remaining candidate: `python3 scripts/zot.py pdf <key>` → open the file → look for Y.
 4. Cite the papers that contributed: `python3 scripts/zot.py cite K1 K2 K3 --format bibtex`.
 
 Step 3 is where most of the agent's work happens — the skill's job is to surface metadata and PDF paths cheaply so you can spend context on the actual reading.
@@ -114,7 +114,7 @@ Step 3 is where most of the agent's work happens — the skill's job is to surfa
 - **Full-text only covers indexed PDFs.** Items with no PDF or whose PDF Zotero hasn't indexed yet won't appear in `--mode everything` matches. If a search comes up empty and you suspect that, retry with `--mode titleCreatorYear` and broader terms.
 - **Zsh and `?` in URLs.** When you write curl commands directly (rather than through the script), single-quote the URL or zsh's globbing will eat the query string: `curl 'http://localhost:23119/api/users/0/items?limit=1'`.
 - **Atom is unsupported.** The local API only returns JSON / keys / versions / export formats (`bibtex`, `biblatex`, `csljson`, `ris`, `mods`, `refer`, `rdf_*`). `format=atom` returns 501.
-- **The script's `pdf` subcommand may print a path with spaces.** Always quote: `Read "$(python3 scripts/zot.py pdf KEY)"`.
+- **The script's `pdf` subcommand may print a path with spaces.** Always capture it into a quoted variable before opening, e.g. `PDF="$(python3 scripts/zot.py pdf KEY)"`.
 
 ## When the basics aren't enough
 
