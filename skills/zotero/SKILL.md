@@ -16,7 +16,14 @@ Before doing anything else, confirm the API is up:
 curl -sf http://localhost:23119/api/ >/dev/null && echo OK || echo "Zotero API not reachable"
 ```
 
-If it fails, ask the user to start Zotero. The API is only available while Zotero is running.
+If the check fails, **stop and tell the user**. Do not pretend to query the library, do not guess at item keys, do not invent results. Relay this checklist verbatim:
+
+1. **Is Zotero 7 running?** The local API is only available while the Zotero desktop app is open. Launch it and wait for the library to finish loading.
+2. **Is the local API enabled?** Go to *Settings → Advanced* and tick **"Allow other applications on this computer to communicate with Zotero"**. Restart Zotero after toggling.
+3. **Is it Zotero 7?** Zotero 6 and earlier do not expose this API. *Help → About Zotero* shows the version.
+4. **Is port 23119 reachable on localhost?** If the first three are OK, another process may have bound the port or a firewall may be blocking it. The user can verify with `lsof -iTCP:23119 -sTCP:LISTEN` (macOS / Linux) or `netstat -ano | findstr 23119` (Windows) — Zotero should be the listener.
+
+After the user reports the issue is fixed, re-run the `curl` check before proceeding. If it still fails, surface the user's report and ask for next steps rather than retrying silently.
 
 ## The data model in 30 seconds
 
