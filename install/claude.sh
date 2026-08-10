@@ -1,4 +1,8 @@
 #!/bin/sh
+# LOCAL DEVELOPMENT ONLY. This script does not install anything from GitHub.
+# It symlinks the skills in *this working tree* so edits take effect on the
+# agent's next run. To simply use these skills, see "Installation" in
+# README.md: `npx skills add willirath/wragentskills` or `gh skill install`.
 # Symlink every skill under skills/ into ~/.claude/skills/ (Claude Code personal scope).
 # Idempotent: an existing symlink is replaced, a real directory is never clobbered.
 set -eu
