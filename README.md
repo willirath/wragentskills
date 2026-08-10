@@ -18,9 +18,9 @@ load in any compatible agent.
 
 ## Installation
 
-**To use these skills, pick path 1 or 2.** Both fetch the repo from GitHub and
-install a copy, and both work without cloning anything. Path 3 is the Claude
-Code plugin catalogue.
+**To use these skills, pick path 1 or 2.** Both fetch the repo from GitHub, and
+both work without cloning anything. Path 3 is the Claude Code plugin
+catalogue.
 
 ### 1. npx (any supported host)
 
@@ -31,6 +31,11 @@ npx skills add willirath/wragentskills
 The command runs the [`skills`](https://www.npmjs.com/package/skills) CLI from
 vercel-labs. It covers Claude Code, Codex, Cursor, Gemini CLI, and others, and
 installs into the `~/.agents/skills/` convention on hosts that read it.
+
+It takes no version flag. To reproduce an install it writes a
+`skills-lock.json` and restores from it with `skills experimental_install`,
+which is still marked experimental. Use `gh skill` below where you need a
+pinned version today.
 
 ### 2. GitHub CLI (`gh skill`)
 

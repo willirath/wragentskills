@@ -16,6 +16,7 @@ top without changing the skills themselves.
 ```
 wragentskills/
 ├── README.md
+├── AGENTS.md                  # instructions for an agent editing this repo
 ├── CONTRIBUTING.md
 ├── .claude-plugin/
 │   └── marketplace.json       # Claude Code marketplace manifest
@@ -48,11 +49,15 @@ nothing from GitHub. It points an agent at a working tree you already have, so
 it is the wrong choice for anyone who just wants to use the skills. The
 `install/*.sh` scripts are a local development tool, not an installation route.
 
-`npx skills add` and `gh skill install` copy the files, and `gh skill` also
-injects source-tracking metadata into the frontmatter of the copy. An edit in
-this repo therefore does not reach an installed skill until you reinstall. The
-scripts symlink instead, so an edit takes effect on the agent's next run. That
-edit-then-run loop is the whole reason these scripts exist.
+Both installers fetch the repository from GitHub first, and an agent then reads
+that fetched copy rather than your clone. `gh skill install` copies the files
+into the agent directory and injects source-tracking metadata into the
+frontmatter. `npx skills add` symlinks into the agent directory by default, but
+the link points at what it fetched, not at your working tree; `--copy` makes it
+copy instead. Either way an edit in this repo reaches an installed skill only
+after you reinstall. The scripts here link your working tree, so an edit takes
+effect on the agent's next run. That edit-then-run loop is the whole reason
+these scripts exist.
 
 ```sh
 git clone https://github.com/willirath/wragentskills.git
