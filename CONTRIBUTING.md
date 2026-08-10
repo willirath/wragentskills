@@ -101,7 +101,7 @@ name: skill-slug
 description: One sharp sentence describing what this skill does AND when it should trigger. Mention the keywords and task patterns the agent should match against, including phrasings a user would type without naming the domain.
 compatibility: Only when the skill needs something the host may not have. Name it.
 metadata:
-  version: "2026.8.10.1"
+  version: "YYYY.M.D.1"
   skill-author: Your Name
 ---
 
@@ -181,7 +181,8 @@ release covers it. Cut one after merging.
 
 ```sh
 git checkout main && git pull --ff-only
-gh release create 2026.8.10.1 --title 2026.8.10.1 --notes "..."
+tag=$(date +%Y.%-m.%-d).1        # e.g. 2026.8.9.1; add .2 for a second release that day
+gh release create "$tag" --title "$tag" --notes "..."
 ```
 
 Tags follow the same CalVer scheme as `metadata.version`,
@@ -270,6 +271,13 @@ claude plugin validate .          # marketplace manifest, Claude Code only
 
 Run both before pushing. The first catches portability breaks that Claude
 Code's lenient loader hides. The second catches marketplace typos.
+
+Neither reads `metadata`, whose values are free-form strings, so a template
+copied without filling in its version passes both. Catch that separately:
+
+```sh
+grep -rn 'YYYY\.M\.D' skills/*/SKILL.md   # an unfilled template version
+```
 
 ## References
 

@@ -46,8 +46,8 @@ gh skill install willirath/wragentskills --agent claude-code
 gh skill install willirath/wragentskills --agent codex
 gh skill install willirath/wragentskills --agent mistral-vibe
 
-gh skill install willirath/wragentskills technical-prose      # one skill
-gh skill install willirath/wragentskills --pin 2026.8.10.1  # pin a release
+gh skill install willirath/wragentskills technical-prose   # one skill
+gh skill install willirath/wragentskills --pin <release>   # pin an older release
 gh skill update --all
 ```
 
@@ -56,14 +56,10 @@ directories per agent" in [`CONTRIBUTING.md`](CONTRIBUTING.md) are reference
 material rather than something to type. It discovers skills by the
 `skills/*/SKILL.md` convention, which this repo already follows.
 
-A command without `--pin` installs the latest release, not the current `main`.
-Pass a commit SHA to `--pin` to install a state that no release covers.
-
-Releases are dated, under the [CalVer](https://calver.org/) scheme
-`YYYY.MM.DD.MICRO`. CalVer's `MM` and `DD` are the unpadded forms, so a release
-cut on 9 August 2026 is `2026.8.9.1` rather than `2026.08.09.1`. Each skill
-carries its own version under the same scheme, recording when that skill last
-changed, so a skill's version is usually older than the release containing it.
+A command without `--pin` installs the latest release, so reach for `--pin` only
+to hold an older one. The
+[releases page](https://github.com/willirath/wragentskills/releases) lists them.
+Pass a commit SHA instead to install a state that no release covers.
 
 The default scope is `project`, not user, so pass `--scope user` for a
 machine-wide install. The default agent is `github-copilot` when the command
