@@ -168,6 +168,29 @@ is `9`. Write `2026.8.9.1`, not `2026.08.09.1`.
 whenever a skill's content changes, in the same pull request. Quote the value,
 since `2026.8` alone would parse as a float.
 
+## Releases
+
+`gh skill install` resolves a version in this order: the latest tagged release,
+then the default branch. A merge to `main` therefore reaches nobody until a
+release covers it. Cut one after merging.
+
+```sh
+git checkout main && git pull --ff-only
+gh release create 2026.8.10.1 --title 2026.8.10.1 --notes "..."
+```
+
+Tags follow the same CalVer scheme as `metadata.version`,
+`YYYY.MM.DD.MICRO`, without a `v` prefix. `MICRO` starts at `1` and counts
+releases within one day.
+
+A release tag and a skill's version answer different questions. The tag records
+the state of the whole repository on a date. A skill's version records when
+that skill last changed, so it stays put while releases move past it. Do not
+bump a skill's version to match a release.
+
+To install a state that no release covers, pin a commit SHA:
+`gh skill install willirath/wragentskills --pin <sha>`.
+
 ## Portability constraints
 
 To keep skills portable, keep `skills/<name>/SKILL.md` to the six frontmatter
