@@ -6,9 +6,30 @@
   "description": "Willi Rath's personal Agent Skills, portable across Claude Code, Codex CLI, and Mistral Vibe.",
   "plugins": [
     {
+      "name": "cartopy-maps",
+      "source": "./skills/cartopy-maps",
+      "description": "Lay out multi-panel cartopy map figures tightly, with per-panel colorbars that exactly match the map height. Use when building a grid of cartopy/GeoAxes maps and fighting whitespace around or between panels, colorbars that overshoot the map, hand-computed figsize arithmetic, or a draw-measure-rescale loop.",
+      "skills": ["./"],
+      "strict": false
+    },
+    {
+      "name": "git-submodules",
+      "source": "./skills/git-submodules",
+      "description": "Work safely with git submodules — vendored or third-party code checked out inside another repository. Use before any commit, push, or gh command issued from a directory that might belong to a submodule rather than to the user's own repository.",
+      "skills": ["./"],
+      "strict": false
+    },
+    {
       "name": "jupytext",
       "source": "./skills/jupytext",
       "description": "Create, update, sync, and execute jupytext-managed notebooks with .py (py:percent) as the authoritative source. Use when working with paired .py/.md/.ipynb notebooks, fixing notebook execution errors, adding new notebooks to a project, or running linters or type-checkers on notebook code.",
+      "skills": ["./"],
+      "strict": false
+    },
+    {
+      "name": "style-review",
+      "source": "./skills/style-review",
+      "description": "Apply a 68-rule technical prose style guide, derived from NASA KSC-DF-107, to prose written for developers. Load it before writing or editing any README, design note, method description, decision record, changelog, docstring, or comment longer than one clause, and whenever asked to review, edit, tighten, proofread, copy-edit, or style-check existing prose or documentation.",
       "skills": ["./"],
       "strict": false
     },
