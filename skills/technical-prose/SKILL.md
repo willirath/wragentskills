@@ -1,5 +1,5 @@
 ---
-name: style-review
+name: technical-prose
 description: Apply a 68-rule technical prose style guide, derived from NASA KSC-DF-107, to prose written for developers. Load it before writing or editing any README, design note, method description, decision record, changelog, docstring, or comment longer than one clause, and whenever asked to review, edit, tighten, proofread, copy-edit, or style-check existing prose or documentation. Triggers on "write a README", "document this module", "add a docstring", "write up the design", "explain this in the docs", "review my writing", "is this prose too dense", "make this clearer", "style guide", and on any request to draft or revise documentation text.
 metadata:
   version: "1.0"
@@ -7,7 +7,7 @@ metadata:
   last-reviewed: "2026-08-10"
 ---
 
-# Technical prose style review
+# Technical prose style guide
 
 `references/style-guide.md` holds 68 numbered rules, R1 to R68, in 10
 sections. Rules tagged `(NASA x.y)` follow NASA KSC-DF-107 Revision F, and

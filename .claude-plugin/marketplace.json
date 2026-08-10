@@ -27,8 +27,8 @@
       "strict": false
     },
     {
-      "name": "style-review",
-      "source": "./skills/style-review",
+      "name": "technical-prose",
+      "source": "./skills/technical-prose",
       "description": "Apply a 68-rule technical prose style guide, derived from NASA KSC-DF-107, to prose written for developers. Load it before writing or editing any README, design note, method description, decision record, changelog, docstring, or comment longer than one clause, and whenever asked to review, edit, tighten, proofread, copy-edit, or style-check existing prose or documentation.",
       "skills": ["./"],
       "strict": false
