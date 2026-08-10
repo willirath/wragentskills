@@ -1,6 +1,7 @@
 #!/bin/sh
 # Symlink every skill under skills/ into ~/.agents/skills/ (Codex CLI user scope).
-# Idempotent: ln -sf replaces stale links.
+# Codex follows symlinked skill folders when it scans that directory.
+# Idempotent: an existing symlink is replaced, a real directory is never clobbered.
 set -eu
 
 script_dir=$(cd -- "$(dirname -- "$0")" && pwd)
@@ -14,8 +15,17 @@ linked=0
 for skill in "$src_dir"/*/; do
     [ -d "$skill" ] || continue
     name=$(basename "$skill")
-    ln -sf "$skill" "$target_dir/$name"
-    echo "  linked $name -> $target_dir/$name"
+    dest="$target_dir/$name"
+    # Remove an existing link first. `ln -sf` alone would follow a link that
+    # already points at a directory and create the new link *inside* it.
+    if [ -L "$dest" ]; then
+        rm -f "$dest"
+    elif [ -e "$dest" ]; then
+        echo "  skipped $name: $dest exists and is not a symlink" >&2
+        continue
+    fi
+    ln -s "${skill%/}" "$dest"
+    echo "  linked $name -> $dest"
     linked=$((linked + 1))
 done
 

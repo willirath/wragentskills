@@ -1,8 +1,12 @@
 # Zotero local API cheat sheet
 
-This is a quick reference for direct `curl` work against `http://localhost:23119/api`. The bundled `scripts/zot.py` covers the common path; reach for this file when you need a parameter the script doesn't expose.
+This file is a quick reference for direct `curl` work against
+`http://localhost:23119/api`. The bundled `scripts/zot.py` covers the common
+path. Use this file when you need a parameter the script does not expose.
 
-The local API mirrors the [Zotero web API v3](https://www.zotero.org/support/dev/web_api/v3/basics) but with a few caveats (read-only, no Atom — see Gotchas in `SKILL.md`).
+The local API mirrors the [Zotero web API
+v3](https://www.zotero.org/support/dev/web_api/v3/basics), with a few caveats.
+It is read-only and serves no Atom; see Gotchas in `SKILL.md`.
 
 ## Base URLs
 
@@ -11,7 +15,8 @@ The local API mirrors the [Zotero web API v3](https://www.zotero.org/support/dev
 | Local user library | `/users/0/...` (resolves to the actual numeric user id) |
 | Group library | `/groups/<groupID>/...` |
 
-The host is always `http://localhost:23119/api`. No auth required.
+The host is always `http://localhost:23119/api`. No endpoint requires
+authentication.
 
 ## Items
 
@@ -26,7 +31,7 @@ The host is always `http://localhost:23119/api`. No auth required.
 | Trashed items | `GET /users/0/items/trash` |
 | File for attachment | `GET /users/0/items/<attachmentKey>/file` → 302 redirect to a `file://` URL on local disk; `links.enclosure.href` on the attachment item gives the same path without an extra request |
 
-### Filters & search params
+### Filters and search parameters
 
 | Param | Notes |
 |---|---|
@@ -42,7 +47,8 @@ The host is always `http://localhost:23119/api`. No auth required.
 
 ### `format=` and `include=`
 
-`format` controls the response shape; `include` adds fields to the default JSON.
+`format` controls the response shape; `include` adds fields to the default
+JSON.
 
 | `format=` | What you get |
 |---|---|
@@ -61,7 +67,9 @@ The host is always `http://localhost:23119/api`. No auth required.
 | `citation` | Inline citation (e.g. "(Smith, 2017)") — same `style`/`locale` |
 | Multiple | Comma-separate: `include=data,bib,citation` |
 
-`style=` accepts any style installed in Zotero (`apa`, `nature`, `chicago-author-date`, `ieee`, ...) or a remote CSL URL. Default is `chicago-note-bibliography`.
+`style=` accepts any style installed in Zotero (`apa`, `nature`,
+`chicago-author-date`, `ieee`, ...) or a remote CSL URL. The default is
+`chicago-note-bibliography`.
 
 ## Collections
 
@@ -75,7 +83,8 @@ The host is always `http://localhost:23119/api`. No auth required.
 | `GET /users/0/collections/<key>/items/top` | Top-level items in a collection |
 | `GET /users/0/collections/<key>/tags` | Tags used inside this collection |
 
-Each collection's `data.parentCollection` is `false` for top-level or another collection key.
+Each collection's `data.parentCollection` is `false` for a top-level
+collection, and otherwise the key of the parent collection.
 
 ## Tags
 
@@ -86,15 +95,20 @@ Each collection's `data.parentCollection` is `false` for top-level or another co
 | `GET /users/0/tags/<urlencoded-tag>` | One tag |
 | `GET /users/0/items/<key>/tags` | Tags on a specific item |
 
-Tag types: `0` = manual, `1` = automatic (added by import). Surfaced as `meta.type`.
+The `meta.type` field carries the tag type: `0` for a manual tag and `1` for an
+automatic tag added by an import.
 
 ## Saved searches
 
-`GET /users/0/searches[/{key}]` — list and retrieve. They live in the library but only return their **definitions** (conditions); to execute one, replicate its conditions as `q` / `tag` / `itemType` / etc. parameters yourself.
+`GET /users/0/searches[/{key}]` lists the saved searches in the library and
+retrieves one. The endpoint returns only the definition of a search, which is
+its list of conditions. To execute a search, replicate its conditions yourself
+as `q`, `tag`, `itemType`, or other parameters.
 
 ## Global metadata (no library prefix)
 
-These describe the Zotero schema itself; cache aggressively (the schema rarely changes).
+These endpoints describe the Zotero schema itself. Cache their responses,
+because the schema rarely changes.
 
 | URL | Notes |
 |---|---|
@@ -105,12 +119,16 @@ These describe the Zotero schema itself; cache aggressively (the schema rarely c
 | `GET /api/creatorFields` | Field names on a creator object |
 | `GET /api/items/new?itemType=journalArticle` | Empty template for creating an item (ignored on the local API since writes are blocked, but useful as a schema reference) |
 
-## Headers worth knowing
+## Response headers
 
-- `Total-Results` — total count for paged endpoints, even when `limit` truncates the page.
-- `Link` — pagination, with `rel="next"`, `rel="last"`, `rel="alternate"` (web URL).
-- `Last-Modified-Version` — the library version at the time of the response. Save it; pass it back as `If-Modified-Since-Version: <n>` to get `304 Not Modified` if nothing changed.
-- `Zotero-Schema-Version` — schema number (currently 40 on Zotero 7).
+- `Total-Results` gives the total count for a paged endpoint, even when `limit`
+  truncates the page.
+- `Link` carries the pagination links, with `rel="next"`, `rel="last"`, and
+  `rel="alternate"` (the web URL).
+- `Last-Modified-Version` gives the library version at the time of the
+  response. Save it and pass it back as `If-Modified-Since-Version: <n>` to get
+  `304 Not Modified` if nothing changed.
+- `Zotero-Schema-Version` gives the schema number, currently 40 on Zotero 7.
 
 ## Examples
 
