@@ -83,5 +83,4 @@ These documents define the format these skills follow:
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Claude Code: skills](https://code.claude.com/docs/en/skills)
 - [Codex: build skills](https://learn.chatgpt.com/docs/build-skills)
-  (`developers.openai.com/codex/skills` now redirects here)
 - [Mistral Vibe: skills](https://docs.mistral.ai/vibe/code/cli/skills)

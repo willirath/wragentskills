@@ -344,7 +344,7 @@ Observe the following conventions for periods, spaces, and mixed cases with abbr
   The use of a period is essential for avoiding a miscue between the abbreviation of inch
   and the word in, as in the following: “Use a 3 in. test strip in the first run. Increase
   the length to 4 in. in the second run.” Omit the period when you abbreviate square inch as
-  in2 or cubic inch as in3.
+  in² or cubic inch as in³.
 
 - c. Try to reflect mixed-case abbreviations (those that combine uppercase and lowercase
   letters) accurately. Try to avoid starting a sentence with an abbreviation that begins
@@ -480,7 +480,7 @@ subsections.
 
 There are no absolute rules for compounding nouns with adverbs. The addition of an adverb
 can yield setup and start-up, countdown and sit-down, checkout and time-out, and liftoff and
-sign-off—each of which is correct. Some other adverbs combine with nouns more predictably:1
+sign-off—each of which is correct. Some other adverbs combine with nouns more predictably:¹
 
 - a. In, on, between, together, and through attach to most nouns via a hyphen, as in a
   check-in, a follow-on, a go-between, a get-together, and a walk-through. A notable
@@ -555,14 +555,14 @@ compound adjectives are most often hyphenated, sometimes solid, and occasionally
 words. The solid or hyphenated construction emphasizes the union of the compound and helps
 prevent a reading miscue. Table 1 shows the major patterns that compound adjectives follow,
 how they should appear before the noun and (where applicable) after the noun, and of course,
-some exceptions.2 To treat countable quantities acting as adjectives, see 3.16.1.a(3). To
+some exceptions.² To treat countable quantities acting as adjectives, see 3.16.1.a(3). To
 treat measured quantities acting as adjectives, see 3.16.2.a(4).
 
 **Table 1. Patterns of Compound Adjectives**
 
 | Pattern | Before Noun | After Noun | Exceptions and Notes |
 |---|---|---|---|
-| Adjective + Noun The pattern holds for comparative and superlative adjectives. | a long-term gain | gain is long-term; gain is for the long term | Exceptions: commonsense alternative freshwater source lightweight gear heavyweight equipment real estate agent high school teacher Some adjective-noun compounds are already solid words. Some adjective- noun compounds are well recognized as separate words. |
+| Adjective + Noun The pattern holds for comparative and superlative adjectives. | a long-term gain | gain is long-term; gain is for the long term | Exceptions: commonsense alternative freshwater source lightweight gear heavyweight equipment real estate agent high school teacher Some adjective-noun compounds are already solid words. Some adjective-noun compounds are well recognized as separate words. |
 |  | a higher-tech solution | solution is higher-tech; solution uses higher tech |  |
 | Noun + Noun | ground support system |  | Nouns that build progressively after preceding nouns tend to be separate. Also see 3.9.1. |
 |  | launch pad repairs |  |  |
@@ -572,13 +572,13 @@ treat measured quantities acting as adjectives, see 3.16.2.a(4).
 |  | camera-ready page | page is camera-ready; page is ready for the camera |  |
 | Noun + Participle The pattern holds for the participles of regular verbs (those ending in -ed, -ing, and -en) and participles of irregular verbs (such as build). | vacuum-jacketed cable | cable is vacuum-jacketed | Exceptions: handheld device handwritten note homemade product timesaving method |
 |  | time-consuming plan | plan is time-consuming |  |
-|  | labor-driven budget | budget is labor-driven; budget  is driven by labor |  |
+|  | labor-driven budget | budget is labor-driven; budget is driven by labor |  |
 |  | custom-built device | device is custom-built |  |
 | Adjective + Participle The pattern holds for comparative and superlative adjectives. The pattern also holds for the participles of regular verbs (those ending in -ed, -ing, and -en) and the participles of irregular verbs (such as make). | half-consumed supply | supply is half consumed | Beware of adjectives that end in -ly, such as costly and friendly. When one of these combines with a participle that indicates one of the noun’s attributes (especially how it looks, sounds, smells, tastes, or feels), the resulting compound is hyphenated, as in costly-sounding alternative and friendly-sounding voice. |
 |  | longer-lasting finish | finish is longer-lasting; finish lasts longer |  |
 |  | highest-ranking officer | officer is highest-ranking; officer has the highest ranking; officer ranks highest |  |
 |  | ready-made solution | solution is ready-made |  |
-| Adjective + Noun (-ed) The pattern holds for comparative and superlative adjectives. | low-pitched sound | sound is low-pitched | Although these nouns that end in -ed look like verbs, they aren’t— because the subject can’t perform what, at first glance, looks like an action: a sound can’t pitch, and a good can’t price. |
+| Adjective + Noun (-ed) The pattern holds for comparative and superlative adjectives. | low-pitched sound | sound is low-pitched | Although these nouns that end in -ed look like verbs, they aren’t—because the subject can’t perform what, at first glance, looks like an action: a sound can’t pitch, and a good can’t price. |
 |  | higher-priced goods | goods are higher-priced |  |
 | Adverb (-ly) + Participle The pattern also holds for the participles of regular verbs (those ending in -ed, -ing, and -en) and the participles of irregular verbs (such as cut). | newly approved project | project is newly approved | These compounds are always separate words. Contrast these with the Adjective + Participle pattern and the Adverb (no -ly) + Participle pattern. |
 |  | clearly alarming fact | fact is clearly alarming |  |
@@ -588,7 +588,7 @@ treat measured quantities acting as adjectives, see 3.16.2.a(4).
 |  | ever-changing number | number is ever changing |  |
 |  | long-forgotten method | method was long forgotten |  |
 |  | well-known exception | exception is well known |  |
-|  | better-behaved sample | sample was better- behaved; sample behaved better | When the participle does not function as a verb after the noun, the compound remains hyphenated after the noun. |
+|  | better-behaved sample | sample was better-behaved; sample behaved better | When the participle does not function as a verb after the noun, the compound remains hyphenated after the noun. |
 |  | clear-cut violation | violation is clear-cut |  |
 |  | well-known author | author was well known |  |
 | Participle + Adverb The pattern holds for all participles. | filled-up tank | tank is filled up | These compounds are hyphenated before the noun and separated after the noun. |
@@ -631,7 +631,7 @@ Another way to help tell whether a word is acting as a prefix or suffix is to li
 yourself say the potential prefix or suffix and the base word. We tend to say base words
 with prefixes or suffixes with less intermediary pause than we give to separate words.
 
-Observe the following conventions for whether to hyphenate words with prefixes or suffixes:3
+Observe the following conventions for whether to hyphenate words with prefixes or suffixes:³
 
 - a. Generally, don’t hyphenate prefixes or suffixes that attach to base words in the
   following patterns:
@@ -669,7 +669,7 @@ Observe the following conventions for whether to hyphenate words with prefixes o
 When multiple hyphenated adjectives (see 3.9.3) or prefixed words (see 3.9.4) have a common
 base word and they either are arranged as items in a series (see 3.10) or show a range, the
 base word is sometimes shown for only the last item. In such a case, a suspending hyphen
-follows each item that does not show the base word.4 Use suspending hyphens only when it is
+follows each item that does not show the base word.⁴ Use suspending hyphens only when it is
 clear that the base word applies to each item. Otherwise, repeat the base word with each
 item. See the following examples:
 
@@ -967,8 +967,8 @@ table.
 | Material in Running Paragraph | Material in Vertical List |
 |---|---|
 | Intro = Sentence. Items = Sentences. The first list is introduced by a complete sentence, ending with a colon: In this case, the items are complete sentences. That means that every item at this level consists of one or more complete sentences. | The first list is introduced by a complete sentence, ending with a colon: a. In this case, the items are complete sentences. b. That means that every item at this level consists of one or more complete sentences. |
-| Intro = Sentence. Items = Words, phrases, or subordinate clauses. The second list is introduced by a complete sentence, whose essence or examples are stated as words, phrases, or clauses: ones that are not complete thoughts, ones that are cased as phrases, and ones that are punctuated as items in a series. | The second list is introduced by a complete sentence, whose essence or examples are stated as words, phrases, or clauses:  ones that are not complete thoughts,  ones that are cased and punctuated as phrases, and  ones that are punctuated as items in a series. |
-| Intro starts a sentence. Items complete the sentence. The third list needs the introductory text to begin a sentence and the items to complete the sentence. | The third list needs  the introductory text to begin a sentence and  the items to complete the sentence. Note: Here, the introductory text is grammatically incomplete within the logical context. That’s why it has no end punctuation. It depends on the items in the list to complete the grammatical proposition. |
+| Intro = Sentence. Items = Words, phrases, or subordinate clauses. The second list is introduced by a complete sentence, whose essence or examples are stated as words, phrases, or clauses: ones that are not complete thoughts, ones that are cased as phrases, and ones that are punctuated as items in a series. | The second list is introduced by a complete sentence, whose essence or examples are stated as words, phrases, or clauses: • ones that are not complete thoughts, • ones that are cased and punctuated as phrases, and • ones that are punctuated as items in a series. |
+| Intro starts a sentence. Items complete the sentence. The third list needs the introductory text to begin a sentence and the items to complete the sentence. | The third list needs • the introductory text to begin a sentence and • the items to complete the sentence. Note: Here, the introductory text is grammatically incomplete within the logical context. That’s why it has no end punctuation. It depends on the items in the list to complete the grammatical proposition. |
 
 The fourth combination of introductory text and list items cannot be arranged in a single
 initial paragraph. The introductory text is a complete sentence, and the list items are
@@ -1491,8 +1491,8 @@ sign [×], the minus sign [−], the plus/minus sign [±], and the middle dot [�
   Don’t use the letter x in place of by. In a table, where space may be tight, by may be
   replaced with the multiplication sign (×).
 
-- e. To express a purely mathematical value in running text, write, for example, “4.2 × 106”
-  or “4.2 · 106.” Place a single nonbreaking space between the operation sign and any
+- e. To express a purely mathematical value in running text, write, for example, “4.2 × 10⁶”
+  or “4.2 · 10⁶.” Place a single nonbreaking space between the operation sign and any
   numbers. Don’t use the letter x in place of the multiplication sign.
 
 - f. To indicate positive or negative numbers, place the plus sign (+) or the minus sign (−)
@@ -1527,7 +1527,7 @@ is aligned at the vertical center of the display equation. Eq. (1) is an example
 properly formatted display equation.
 
 ```text
-                                       Pwalls (i)  k (Tout (i)  Tin (i))                           (1)
+                                       Pwalls (i) = k (Tout (i) − Tin (i))                           (1)
 ```
 
 where Pwalls (i) is the power flow, k is the building’s effective thermal conductivity, Tout
@@ -1558,10 +1558,10 @@ Observe the following conventions in showing display equations:
 
 - g. If a mathematical expression extends beyond a single line of type, break the expression
   before an operator (such as +, −, or ×) or after a final parenthesis, bracket, or other
-  enclosing symbol.5
+  enclosing symbol.⁵
 
 - h. If a chemical expression extends beyond a single line of type, break the expression
-  after an arrow, and left-align the runover with the last element of the previous line.6
+  after an arrow, and left-align the runover with the last element of the previous line.⁶
 
 - i. Try to keep all parts of a sentence that contains a display equation on the same page.
 
@@ -2328,7 +2328,7 @@ characters not found on the standard keyboard.
 | $ (dollar) | Use the dollar symbol only with a value or to indicate the unit of measure for a table column or a graph axis. The symbol may be used in all documents, without callout or inclusion in lists of abbreviations. Use $K, $M, and $B to indicate thousands, millions, and billions of dollars, respectively. Always repeat the dollar symbol and these abbreviated multiples, when applicable, for all such items in a series and on both sides of a range. Also see 3.16.5. |
 | % (percent) | See percent, percentage, %. |
 | (s) (es) (inflection) | See parenthetical plurals. |
-| 2-D, 3-D (adjective, noun) | The hyphenated form is preferred when two-dimensional or three- dimensional (adjective) is abbreviated. For consistency, retain the hyphen when this abbreviation represents the noun (two dimensions or three dimensions), as in “The launch was filmed in 3-D.” Keep the abbreviation from breaking across lines by using a nonbreaking hyphen. |
+| 2-D, 3-D (adjective, noun) | The hyphenated form is preferred when two-dimensional or three-dimensional (adjective) is abbreviated. For consistency, retain the hyphen when this abbreviation represents the noun (two dimensions or three dimensions), as in “The launch was filmed in 3-D.” Keep the abbreviation from breaking across lines by using a nonbreaking hyphen. |
 | about (adverb) | See approximately. |
 | adapter (noun) | Spell as shown. |
 | advance planning, advanced planning (noun) | See planning. |
