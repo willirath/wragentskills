@@ -1,24 +1,24 @@
 ---
 name: git-submodules
-description: Work safely with git submodules — vendored or third-party code checked out inside another repository. Use when a repo contains `.gitmodules`, a `vendor/`, `external/`, `third_party/`, or `deps/` checkout, when `git status` reports a directory as modified with "(new commits)", when running `git submodule add/update/init/deinit` or `git clone --recurse-submodules`, and above all before any commit, push, or `gh` command (`gh issue`, `gh pr`, `gh repo`) issued from a directory that might belong to a submodule rather than to the user's own repository.
-compatibility: Requires git 2.13+ on PATH. The `gh` guidance additionally requires the GitHub CLI.
+description: Work safely with git submodules — vendored or third-party code checked out inside another repository. Use when a repo contains `.gitmodules`, a `vendor/`, `external/`, `third_party/`, or `deps/` checkout, when `git status` reports a directory as modified with "(new commits)", when running `git submodule add/update/init/deinit` or `git clone --recurse-submodules`, and above all before any commit, push, or forge CLI command (`gh pr`, `gh issue`, `glab mr`, `glab issue`) issued from a directory that might belong to a submodule rather than to the user's own repository.
+compatibility: Requires git 2.13+ on PATH. The forge-CLI guidance additionally requires the GitHub CLI (`gh`) or the GitLab CLI (`glab`).
 metadata:
-  version: "1.0"
+  version: "2026.8.10.1"
   skill-author: Willi Rath
-  last-reviewed: "2026-08-10"
 ---
 
 # Git submodules
 
 A submodule is a second, independent repository checked out inside a working
-tree. Every git and `gh` command resolves its target from the current
-directory, so the same command means different things in `super/` and in
+tree. `git` acts on whichever repository contains the current directory, and
+`gh` and `glab` resolve their target from that repository's remote. The same
+command therefore means different things in `super/` and in
 `super/vendor/upstream/`. An agent that explores vendored code and then writes
-without re-orienting commits to somebody else's repository. With `gh`, it files
-an issue or opens a pull request against a real third-party project in public.
+without re-orienting commits to somebody else's repository, or files an issue
+against a real third-party project in public.
 
-**The one rule: orient before every write.** Reads are free. Writes —
-`commit`, `push`, `gh issue`, `gh pr`, `gh repo` — require knowing which
+**The one rule: orient before every write.** Reads are free. Writes — `commit`,
+`push`, and anything `gh` or `glab` sends to a forge — require knowing which
 repository the current directory belongs to.
 
 ## Orientation
@@ -60,43 +60,36 @@ Better still, do not `cd`: run every write with an explicit root,
 `git -C /path/to/superproject <command>`. Reading inside the submodule needs no
 `cd` either.
 
-## `gh` and its target repository
+## `gh` and `glab` pick their target from the current directory
 
-`gh` picks its target repository from the remote of the current directory. It
-does not warn you, and its writes are outward-facing and public.
+Both resolve their target from a git remote of the repository the current
+directory belongs to, and not necessarily from `origin`. Neither warns you, and
+both write in public. Inside a vendored submodule that means a real issue or
+pull request on somebody else's project.
 
-Verified: a submodule had `origin` set to `github.com/cli/cli` inside a
-superproject owned by the user. There, `gh repo view --json nameWithOwner`
-answered `{"nameWithOwner":"cli/cli"}`, and `gh pr list` printed that project's
-real open pull requests. A `gh pr create` or `gh issue comment` from that
-directory reaches strangers.
+Verified: in a submodule whose `origin` was `github.com/cli/cli`, `gh pr list`
+printed that project's real open pull requests.
 
-Before any `gh` command that writes:
+So before any write, check the remote and then name the target explicitly:
 
 ```sh
-git remote -v                       # the ground truth gh reads
-gh repo view --json nameWithOwner   # what gh actually resolved
-gh repo set-default --view          # the configured default, if one is set
+git remote -v                      # which remotes exist here
+gh issue list -R owner/name        # force the target; never rely on resolution
+glab issue list -R group/project   # same, for GitLab
 ```
 
-`gh repo set-default --view` prints `No default remote repository has been set`
-in most repos — not an error, just `gh` falling back to `origin`. Treat
-`git remote -v` plus `gh repo view --json nameWithOwner` as the real check.
-
-Then force the target: `gh issue list -R owner/name`, `gh pr view 12 -R
-owner/name`. `gh repo view` is the exception. It takes the repository as a
-positional argument (`gh repo view owner/name`), rejects `--repo`, and ignores
-the `GH_REPO` environment variable. `GH_REPO` does work for `gh issue` and `gh
-pr`. Prefer the explicit flag or argument over the env var.
+A submodule may sit on a different host than the superproject, so check which
+tool applies before reaching for either.
 
 ## Read-only posture
 
-Treat a submodule as a library you are reading, not code you are editing.
+If not explicitly instructed otherwise, treat a submodule as a library you are
+reading, not code you are editing.
 
 - Read, grep, and run its files freely; that changes nothing.
 - Do not `git add`, `commit`, `checkout`, `merge`, `rebase`, or `push` inside
   it.
-- Do not run any `gh` command from inside it without `-R`.
+- Do not run any `gh` or `glab` command from inside it without `-R`.
 - If a fix belongs upstream, stop and tell the user. Contributing upstream
   means a fork and a branch, and the decision is the user's.
 
@@ -224,6 +217,11 @@ Without removing `.git/modules/<name>` the old git dir lingers, and a later
 `--force` or pick another name to get past it.
 
 ## Gotchas
+
+- `git remote -v` is not proof of what `gh` will act on. A repo-local
+  `remote.<name>.gh-resolved` git config pins `gh` to a project that appears in
+  no remote (verified). `-R` still overrides it, which is why `-R` is the rule
+  rather than the check.
 
 - **`cd` is stateful, your intent is not.** Prefer `git -C <root>` over
   `cd`-then-write. The write is where the mistake lands.

@@ -1,17 +1,16 @@
 ---
 name: technical-prose
-description: Apply a 68-rule technical prose style guide, derived from NASA KSC-DF-107, to prose written for developers. Load it before writing or editing any README, design note, method description, decision record, changelog, docstring, or comment longer than one clause, and whenever asked to review, edit, tighten, proofread, copy-edit, or style-check existing prose or documentation. Triggers on "write a README", "document this module", "add a docstring", "write up the design", "explain this in the docs", "review my writing", "is this prose too dense", "make this clearer", "style guide", and on any request to draft or revise documentation text.
+description: Apply a numbered technical prose style guide, derived from NASA KSC-DF-107, to prose written for developers. Load it before writing or editing any README, design note, method description, decision record, changelog, docstring, or comment longer than one clause, and whenever asked to review, edit, tighten, proofread, copy-edit, or style-check existing prose or documentation. Triggers on "write a README", "document this module", "add a docstring", "write up the design", "explain this in the docs", "review my writing", "is this prose too dense", "make this clearer", "style guide", and on any request to draft or revise documentation text.
 metadata:
-  version: "1.0"
+  version: "2026.8.10.1"
   skill-author: Willi Rath
-  last-reviewed: "2026-08-10"
 ---
 
 # Technical prose style guide
 
-`references/style-guide.md` holds 68 numbered rules, R1 to R68, in 10
-sections. Rules tagged `(NASA x.y)` follow NASA KSC-DF-107 Revision F, and
-rules tagged `(EXT)` go beyond it. `references/nasa-ksc-df-107.md` holds the
+`references/style-guide.md` holds numbered rules R1 to R68, in 10 sections.
+Rules tagged `(NASA x.y)` follow NASA KSC-DF-107 Revision F, and rules tagged
+`(EXT)` go beyond it. `references/nasa-ksc-df-107.md` holds the
 NASA source.
 
 ## Text the guide governs
@@ -128,7 +127,7 @@ Open it in three cases:
 the subjunctive to Appendix B.
 
 Do not open it for routine review. The guide carries every rule needed for a
-normal pass. The vendored source runs to 2,986 lines.
+normal pass, and the vendored source runs several times its length.
 
 The guide's closing note, "Consult the source when in doubt", lists further
 NASA sections. All of them fall inside section 3, which the vendored file

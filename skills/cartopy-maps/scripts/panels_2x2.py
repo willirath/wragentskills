@@ -8,9 +8,9 @@ CRS are two different things. ``set_extent`` and every plotting call therefore
 name the CRS the numbers are in, and the axes' data aspect comes from the
 extent *after* projection.
 
-Run with:
+Needs matplotlib, cartopy, and numpy. Run it with:
 
-    uv run --with matplotlib --with cartopy --with numpy python panels_2x2.py
+    python panels_2x2.py
 
 It writes ``panels_2x2.png`` into the working directory and prints, for each
 panel, the rendered map height and colorbar height in display pixels. The
@@ -20,7 +20,6 @@ ratio must be exactly 1.000000.
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import matplotlib.pyplot as plt
-import matplotlib.ticker as mticker
 import numpy as np
 
 EXTENT = [-80.0, 0.0, 20.0, 65.0]  # lon0, lon1, lat0, lat1
@@ -79,22 +78,11 @@ def main(out="panels_2x2.png"):
             edges.append("bottom")
         if col == 0:
             edges.append("left")
-        gl = ax.gridlines(
-            crs=DATA_CRS,
-            draw_labels=edges,
-            linewidth=0.4,
-            color="0.4",
-            alpha=0.6,
-            linestyle=":",
-        )
-        gl.xlocator = mticker.FixedLocator(np.arange(-80.0, 1.0, 20.0))
-        gl.ylocator = mticker.FixedLocator(np.arange(20.0, 66.0, 15.0))
-        gl.xlabel_style = {"size": 7}
-        gl.ylabel_style = {"size": 7}
+        ax.gridlines(crs=DATA_CRS, draw_labels=edges, linewidth=0.4, linestyle=":")
         ax.set_title(title)
 
     # 4. Crop the leftover outer whitespace.
-    fig.savefig(out, dpi=150, bbox_inches="tight")
+    fig.savefig(out, bbox_inches="tight")
 
     # Self-check: colorbar height must equal map height exactly.
     fig.canvas.draw()

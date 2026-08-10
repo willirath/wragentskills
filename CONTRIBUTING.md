@@ -23,24 +23,18 @@ wragentskills/
 │   ├── cartopy-maps/
 │   │   ├── SKILL.md
 │   │   └── scripts/panels_2x2.py
-│   ├── git-submodules/
-│   │   ├── SKILL.md
-│   │   └── references/verified-session.md
-│   ├── jupytext/
-│   │   └── SKILL.md
 │   ├── technical-prose/
 │   │   ├── SKILL.md
 │   │   └── references/        # style-guide.md, nasa-ksc-df-107.md
-│   └── zotero/
-│       ├── SKILL.md
-│       ├── references/api-cheatsheet.md
-│       └── scripts/zot.py
+│   └── ...                    # one folder per skill; see the README table
 ├── install/
 │   ├── claude.sh              # symlinks skills/* -> ~/.claude/skills/
 │   ├── codex.sh               # symlinks skills/* -> ~/.agents/skills/
 │   └── vibe.sh                # symlinks skills/* -> ~/.vibe/skills/
 └── .gitignore
 ```
+
+The tree shows two skills as examples of the shape. The README lists them all.
 
 The spec reserves three subdirectory names: `scripts/` for executable code,
 `references/` for documentation the agent reads on demand, and `assets/` for
@@ -100,6 +94,10 @@ resulting folder into `skills/`. The minimum file looks like this:
 ---
 name: skill-slug
 description: One sharp sentence describing what this skill does AND when it should trigger. Mention the keywords and task patterns the agent should match against, including phrasings a user would type without naming the domain.
+compatibility: Only when the skill needs something the host may not have. Name it.
+metadata:
+  version: "2026.8.10.1"
+  skill-author: Your Name
 ---
 
 # Skill Title
@@ -152,11 +150,33 @@ entry to the `plugins` array in `.claude-plugin/marketplace.json`:
 plugin definition, so the entry needs no `plugin.json`. `skills: ["./"]` points
 at the plugin root, which here is the skill folder itself.
 
+## Versioning
+
+Every skill carries `metadata.version` in [CalVer](https://calver.org/), under
+the scheme `YYYY.MM.DD.MICRO`:
+
+```yaml
+metadata:
+  version: "2026.8.10.1"
+  skill-author: Willi Rath
+```
+
+CalVer's `MM` and `DD` are the unpadded forms, so August is `8` and the ninth
+is `9`. Write `2026.8.9.1`, not `2026.08.09.1`.
+
+`MICRO` starts at `1` and counts releases within one day. Bump the version
+whenever a skill's content changes, in the same pull request. Quote the value,
+since `2026.8` alone would parse as a float.
+
 ## Portability constraints
 
 To keep skills portable, keep `skills/<name>/SKILL.md` to the six frontmatter
-fields the spec defines — `name`, `description`, `license`, `compatibility`,
-`metadata`, `allowed-tools` — and prefer `name` and `description` alone.
+fields the spec defines: `name`, `description`, `license`, `compatibility`,
+`metadata`, and `allowed-tools`. This repo uses four of them. Every skill
+carries `name`, `description`, and `metadata`, and a skill adds
+`compatibility` when it needs something the host may not have. Nothing here
+uses `license` or `allowed-tools`, and the entry below says why to leave
+`allowed-tools` alone.
 
 - **Keep frontmatter inside the spec.** Claude Code accepts a much longer list
   of its own fields, but they are Claude Code-only. That list covers
@@ -190,8 +210,8 @@ fields the spec defines — `name`, `description`, `license`, `compatibility`,
   A flow mapping fails the whole parse, so `name` and `description` become
   unreadable and the skill does not register at all.
 - **Quote any `metadata` value that would parse as a number, boolean, or
-  date.** Write `version: "1.0"` and `last-reviewed: "2026-08-10"`. Unquoted,
-  `1.0` becomes the float `1.0` and `1.10` sorts as a lower version than `1.9`.
+  date.** Write `version: "2026.8.10.1"`. Unquoted, a two-segment value such as
+  `1.0` becomes the float `1.0`.
 - **Use no `$ARGUMENTS`, `$0`, `${CLAUDE_SKILL_DIR}`, or
   `${CLAUDE_PLUGIN_ROOT}` substitutions.** Only Claude Code expands them.
   Elsewhere they reach the model as literal text.
