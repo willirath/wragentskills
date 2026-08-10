@@ -11,9 +11,9 @@ load in any compatible agent.
 | Skill | What it covers |
 |---|---|
 | [`cartopy-maps`](skills/cartopy-maps/) | Tight multi-panel cartopy layouts with colorbars that match the map height |
-| [`git-submodules`](skills/git-submodules/) | Orienting before writes in a repo that contains submodules, including `gh` |
+| [`git-submodules`](skills/git-submodules/) | Orienting before writes in a repo that contains submodules, including `gh` and `glab` |
 | [`jupytext`](skills/jupytext/) | Paired `.py`/`.md`/`.ipynb` notebooks with the `.py` as the authoritative source |
-| [`technical-prose`](skills/technical-prose/) | A 68-rule technical prose style guide derived from NASA KSC-DF-107 |
+| [`technical-prose`](skills/technical-prose/) | A numbered technical prose style guide derived from NASA KSC-DF-107 |
 | [`zotero`](skills/zotero/) | Reading the local Zotero 7 library over its built-in HTTP API |
 
 ## Installation

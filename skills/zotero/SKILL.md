@@ -3,9 +3,8 @@ name: zotero
 description: Search, browse, and read citations from the user's local Zotero 7 library via its built-in HTTP API at http://localhost:23119. Use whenever the user asks about their papers, references, citations, bibliography, library, tags, collections, or PDFs they've saved — including phrasings like "find papers about X", "list my tags", "what's in collection Y", "give me the BibTeX for Z", "open the PDF of paper W", "what does my library say about topic X", or follow-ups that require scanning titles, abstracts, or PDF full text in their reference manager. Returns structured metadata, formatted citations (BibTeX, BibLaTeX, CSL-JSON, RIS, or any CSL style), and local filesystem paths to bundled PDFs that the agent can then open and read directly.
 compatibility: Requires Zotero 7 running locally with the API enabled (Settings → Advanced → "Allow other applications on this computer to communicate with Zotero"). Needs python3 (stdlib only) on PATH.
 metadata:
-  version: "1.0"
+  version: "2026.8.10.1"
   skill-author: Willi Rath
-  last-reviewed: "2026-08-10"
 ---
 
 # Zotero

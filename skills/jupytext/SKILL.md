@@ -3,9 +3,8 @@ name: jupytext
 description: Create, update, sync, execute, lint, and debug jupytext-managed notebooks, keeping the `.py` (py:percent) as the authoritative source and treating the `.md` and `.ipynb` as generated. Use whenever a project pairs `.py`/`.md`/`.ipynb` files or carries a `jupytext.toml` or `[tool.jupytext]` config, including when the user says only "notebook" and never mentions jupytext. Triggers on "add a notebook for X", "this notebook fails at cell 4", "fix the notebook", "run black over the notebooks", "type-check the notebooks", "clear the notebook outputs", "why is the notebook diff so noisy", "regenerate the ipynb", "sync the notebooks", "run this notebook with papermill", "my cell tags disappeared", and on any request to create, edit, execute, or review notebook code in such a project.
 compatibility: Requires jupytext on PATH. Executing notebooks additionally requires jupyter and a kernel for the project environment.
 metadata:
-  version: "1.0"
+  version: "2026.8.10.1"
   skill-author: Willi Rath
-  last-reviewed: "2026-08-10"
 ---
 
 # Jupytext notebook workflow

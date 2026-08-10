@@ -15,7 +15,7 @@
     {
       "name": "git-submodules",
       "source": "./skills/git-submodules",
-      "description": "Work safely with git submodules — vendored or third-party code checked out inside another repository. Use before any commit, push, or gh command issued from a directory that might belong to a submodule rather than to the user's own repository.",
+      "description": "Work safely with git submodules — vendored or third-party code checked out inside another repository. Use before any commit, push, or gh/glab command issued from a directory that might belong to a submodule rather than to the user's own repository.",
       "skills": ["./"],
       "strict": false
     },
@@ -29,7 +29,7 @@
     {
       "name": "technical-prose",
       "source": "./skills/technical-prose",
-      "description": "Apply a 68-rule technical prose style guide, derived from NASA KSC-DF-107, to prose written for developers. Load it before writing or editing any README, design note, method description, decision record, changelog, docstring, or comment longer than one clause, and whenever asked to review, edit, tighten, proofread, copy-edit, or style-check existing prose or documentation.",
+      "description": "Apply a numbered technical prose style guide, derived from NASA KSC-DF-107, to prose written for developers. Load it before writing or editing any README, design note, method description, decision record, changelog, docstring, or comment longer than one clause, and whenever asked to review, edit, tighten, proofread, copy-edit, or style-check existing prose or documentation.",
       "skills": ["./"],
       "strict": false
     },
