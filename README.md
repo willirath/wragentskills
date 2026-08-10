@@ -74,8 +74,14 @@ ignores them, copy the folders instead of linking.
 
 ## Installation
 
-The repo supports four paths. The first two install a copy. The third links the
-working tree for editing. The fourth is the Claude Code plugin catalogue.
+**To use these skills, pick path 1 or 2.** Both fetch the repo from GitHub and
+install a copy, and both work without cloning anything.
+
+**To develop these skills, use path 3.** The `install/*.sh` scripts are a local
+development tool, not an installation route. They link a clone you already have
+on disk, so they are useful only to someone editing this repo.
+
+Path 4 is the Claude Code plugin catalogue.
 
 ### 1. npx (any supported host)
 
@@ -110,12 +116,17 @@ The default scope is `project`, not user, so pass
 `--scope user` for a machine-wide install. The default agent is
 `github-copilot` when the command runs non-interactively.
 
-### 3. Symlink scripts (development)
+### 3. Symlink scripts (local development only)
 
-Use these while editing the skills in this repo. Paths 1 and 2 copy the files,
-and `gh skill` also injects source-tracking metadata into the frontmatter of
-the copy. An edit here therefore does not reach an installed skill until you
-reinstall. The scripts symlink instead, so an edit takes effect immediately.
+**Use this path only if you are editing the skills in this repo.** It installs
+nothing from GitHub. It points an agent at a working tree you already have, so
+it is the wrong choice for anyone who just wants to use the skills.
+
+Paths 1 and 2 copy the files, and `gh skill` also injects source-tracking
+metadata into the frontmatter of the copy. An edit in this repo therefore does
+not reach an installed skill until you reinstall. The scripts symlink instead,
+so an edit takes effect on the agent's next run. That edit-then-run loop is the
+whole reason these scripts exist.
 
 ```sh
 git clone https://github.com/willirath/wragentskills.git
