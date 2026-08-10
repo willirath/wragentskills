@@ -18,9 +18,9 @@ load in any compatible agent.
 
 ## Installation
 
-**To use these skills, pick path 1 or 2.** Both fetch the repo from GitHub and
-install a copy, and both work without cloning anything. Path 3 is the Claude
-Code plugin catalogue.
+**To use these skills, pick path 1 or 2.** Both fetch the repo from GitHub, and
+both work without cloning anything. Path 3 is the Claude Code plugin
+catalogue.
 
 ### 1. npx (any supported host)
 
@@ -32,6 +32,11 @@ The command runs the [`skills`](https://www.npmjs.com/package/skills) CLI from
 vercel-labs. It covers Claude Code, Codex, Cursor, Gemini CLI, and others, and
 installs into the `~/.agents/skills/` convention on hosts that read it.
 
+It takes no version flag. To reproduce an install it writes a
+`skills-lock.json` and restores from it with `skills experimental_install`,
+which is still marked experimental. Use `gh skill` below where you need a
+pinned version today.
+
 ### 2. GitHub CLI (`gh skill`)
 
 `gh skill` ships with GitHub CLI 2.90.0 and later, and is in preview:
@@ -42,7 +47,7 @@ gh skill install willirath/wragentskills --agent codex
 gh skill install willirath/wragentskills --agent mistral-vibe
 
 gh skill install willirath/wragentskills technical-prose   # one skill
-gh skill install willirath/wragentskills --pin v1.0.0   # pin a tag or SHA
+gh skill install willirath/wragentskills --pin <release>   # pin an older release
 gh skill update --all
 ```
 
@@ -50,6 +55,11 @@ It resolves the install directory for each host, so the paths under "Skill
 directories per agent" in [`CONTRIBUTING.md`](CONTRIBUTING.md) are reference
 material rather than something to type. It discovers skills by the
 `skills/*/SKILL.md` convention, which this repo already follows.
+
+A command without `--pin` installs the latest release, so reach for `--pin` only
+to hold an older one. The
+[releases page](https://github.com/willirath/wragentskills/releases) lists them.
+Pass a commit SHA instead to install a state that no release covers.
 
 The default scope is `project`, not user, so pass `--scope user` for a
 machine-wide install. The default agent is `github-copilot` when the command

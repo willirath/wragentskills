@@ -16,6 +16,7 @@ top without changing the skills themselves.
 ```
 wragentskills/
 ├── README.md
+├── AGENTS.md                  # instructions for an agent editing this repo
 ├── CONTRIBUTING.md
 ├── .claude-plugin/
 │   └── marketplace.json       # Claude Code marketplace manifest
@@ -48,11 +49,15 @@ nothing from GitHub. It points an agent at a working tree you already have, so
 it is the wrong choice for anyone who just wants to use the skills. The
 `install/*.sh` scripts are a local development tool, not an installation route.
 
-`npx skills add` and `gh skill install` copy the files, and `gh skill` also
-injects source-tracking metadata into the frontmatter of the copy. An edit in
-this repo therefore does not reach an installed skill until you reinstall. The
-scripts symlink instead, so an edit takes effect on the agent's next run. That
-edit-then-run loop is the whole reason these scripts exist.
+Both installers fetch the repository from GitHub first, and an agent then reads
+that fetched copy rather than your clone. `gh skill install` copies the files
+into the agent directory and injects source-tracking metadata into the
+frontmatter. `npx skills add` symlinks into the agent directory by default, but
+the link points at what it fetched, not at your working tree; `--copy` makes it
+copy instead. Either way an edit in this repo reaches an installed skill only
+after you reinstall. The scripts here link your working tree, so an edit takes
+effect on the agent's next run. That edit-then-run loop is the whole reason
+these scripts exist.
 
 ```sh
 git clone https://github.com/willirath/wragentskills.git
@@ -96,7 +101,7 @@ name: skill-slug
 description: One sharp sentence describing what this skill does AND when it should trigger. Mention the keywords and task patterns the agent should match against, including phrasings a user would type without naming the domain.
 compatibility: Only when the skill needs something the host may not have. Name it.
 metadata:
-  version: "2026.8.10.1"
+  version: "YYYY.M.D.1"
   skill-author: Your Name
 ---
 
@@ -167,6 +172,30 @@ is `9`. Write `2026.8.9.1`, not `2026.08.09.1`.
 `MICRO` starts at `1` and counts releases within one day. Bump the version
 whenever a skill's content changes, in the same pull request. Quote the value,
 since `2026.8` alone would parse as a float.
+
+## Releases
+
+`gh skill install` resolves a version in this order: the latest tagged release,
+then the default branch. A merge to `main` therefore reaches nobody until a
+release covers it. Cut one after merging.
+
+```sh
+git checkout main && git pull --ff-only
+tag=$(date +%Y.%-m.%-d).1        # e.g. 2026.8.9.1; add .2 for a second release that day
+gh release create "$tag" --title "$tag" --notes "..."
+```
+
+Tags follow the same CalVer scheme as `metadata.version`,
+`YYYY.MM.DD.MICRO`, without a `v` prefix. `MICRO` starts at `1` and counts
+releases within one day.
+
+A release tag and a skill's version answer different questions. The tag records
+the state of the whole repository on a date. A skill's version records when
+that skill last changed, so it stays put while releases move past it. Do not
+bump a skill's version to match a release.
+
+To install a state that no release covers, pin a commit SHA:
+`gh skill install willirath/wragentskills --pin <sha>`.
 
 ## Portability constraints
 
@@ -242,6 +271,13 @@ claude plugin validate .          # marketplace manifest, Claude Code only
 
 Run both before pushing. The first catches portability breaks that Claude
 Code's lenient loader hides. The second catches marketplace typos.
+
+Neither reads `metadata`, whose values are free-form strings, so a template
+copied without filling in its version passes both. Catch that separately:
+
+```sh
+grep -rn 'YYYY\.M\.D' skills/*/SKILL.md   # an unfilled template version
+```
 
 ## References
 
