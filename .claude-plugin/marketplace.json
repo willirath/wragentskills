@@ -27,6 +27,13 @@
       "strict": false
     },
     {
+      "name": "mistral-vibe",
+      "source": "./skills/mistral-vibe",
+      "description": "Delegate a codebase question to Mistral's Vibe CLI, a second coding agent that runs as its own process with its own context window, then report what it found. Use when a question spans a whole repository, when tracing a dependency or a control flow across many files, or when a second model's reading of a problem would help.",
+      "skills": ["./"],
+      "strict": false
+    },
+    {
       "name": "technical-prose",
       "source": "./skills/technical-prose",
       "description": "Apply a numbered technical prose style guide, derived from NASA KSC-DF-107, to prose written for developers. Load it before writing or editing any README, design note, method description, decision record, changelog, docstring, or comment longer than one clause, and whenever asked to review, edit, tighten, proofread, copy-edit, or style-check existing prose or documentation.",
