@@ -13,6 +13,7 @@ load in any compatible agent.
 | [`cartopy-maps`](skills/cartopy-maps/) | Tight multi-panel cartopy layouts with colorbars that match the map height |
 | [`git-submodules`](skills/git-submodules/) | Orienting before writes in a repo that contains submodules, including `gh` and `glab` |
 | [`jupytext`](skills/jupytext/) | Paired `.py`/`.md`/`.ipynb` notebooks with the `.py` as the authoritative source |
+| [`mistral-vibe`](skills/mistral-vibe/) | Delegating analysis or coding to Mistral's Vibe CLI as a second agent, and reporting the result |
 | [`technical-prose`](skills/technical-prose/) | A numbered technical prose style guide derived from NASA KSC-DF-107 |
 | [`zotero`](skills/zotero/) | Reading the local Zotero 7 library over its built-in HTTP API |
 

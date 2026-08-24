@@ -27,6 +27,13 @@
       "strict": false
     },
     {
+      "name": "mistral-vibe",
+      "source": "./skills/mistral-vibe",
+      "description": "Delegate work to Mistral's Vibe CLI, a second coding agent that runs as its own process with its own context window, then report what it found or changed. Use it only where the user names Vibe or Mistral. Vibe suits a question spanning a whole repository, a dependency or a control flow traced across many files, and coding such as implementing a plan file the main agent wrote. Analysis runs read-only, and a mode that edits files or runs commands runs only on the user's request.",
+      "skills": ["./"],
+      "strict": false
+    },
+    {
       "name": "technical-prose",
       "source": "./skills/technical-prose",
       "description": "Apply a numbered technical prose style guide, derived from NASA KSC-DF-107, to prose written for developers. Load it before writing or editing any README, design note, method description, decision record, changelog, docstring, or comment longer than one clause, and whenever asked to review, edit, tighten, proofread, copy-edit, or style-check existing prose or documentation.",

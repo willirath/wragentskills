@@ -6,8 +6,8 @@ wants to install them needs [`README.md`](README.md) instead.
 The skills under `skills/` follow the open
 [Agent Skills specification](https://agentskills.io/specification) and use only
 frontmatter fields the spec defines, so they load in any compatible agent.
-Every skill carries `name`, `description`, and `metadata`, and the four skills
-with an external prerequisite add `compatibility`.
+Every skill carries `name`, `description`, and `metadata`, and a skill with an
+external prerequisite adds `compatibility`.
 `.claude-plugin/marketplace.json` layers Claude Code's plugin marketplace on
 top without changing the skills themselves.
 
