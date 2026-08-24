@@ -1,6 +1,6 @@
 ---
 name: mistral-vibe
-description: Delegate work to Mistral's Vibe CLI, a second coding agent that runs as its own process with its own context window, then report what it found or changed. Use for a question that spans a whole repository, for tracing a dependency or a control flow across many files, when a second model's reading of a problem would help, and above all after two failed attempts at the same fix. Use it for coding as well, such as implementing a plan file the main agent wrote, where the user asks for that. Triggers on "ask another model", "get a second opinion", "have Vibe look at this", "run vibe on this repo", "trace this across the codebase", "let Vibe implement this plan", "delegate this to Vibe", and "we have tried this twice already". Analysis runs read-only. A mode that edits files or runs commands runs only where the user asks for it in the current session.
+description: Delegate work to Mistral's Vibe CLI, a second coding agent that runs as its own process with its own context window, then report what it found or changed. Use it only where the user names Vibe or Mistral, as in "have Vibe look at this", "run vibe on this repo", "ask Vibe about X", "let Vibe implement this plan", "delegate this to Vibe", and "what does Mistral make of it". Vibe suits a question spanning a whole repository, a dependency or a control flow traced across many files, and coding such as implementing a plan file the main agent wrote. Analysis runs read-only. A mode that edits files or runs commands runs only where the user asks for it in the current session.
 compatibility: Requires the `vibe` CLI on PATH, plus credentials in `MISTRAL_API_KEY` or a login stored by `vibe --setup`.
 metadata:
   version: "2026.8.24.1"
@@ -15,6 +15,9 @@ own context window, so it reads a whole repository without spending the host
 agent's context. It also has no access to that context. Vibe knows what the
 prompt and the repository tell it, and nothing about the conversation the
 request came from.
+
+Run this skill only where the user names Vibe. Do not reach for it on your own
+initiative, however well a task would suit a second model.
 
 This skill is experimental. Few runs have exercised it, and Vibe's CLI is still
 moving. Check a flag against `vibe --help` where a run rejects it.

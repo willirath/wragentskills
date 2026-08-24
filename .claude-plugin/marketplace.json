@@ -29,7 +29,7 @@
     {
       "name": "mistral-vibe",
       "source": "./skills/mistral-vibe",
-      "description": "Delegate work to Mistral's Vibe CLI, a second coding agent that runs as its own process with its own context window, then report what it found or changed. Use for a question that spans a whole repository, for tracing a dependency or a control flow across many files, or for coding such as implementing a plan file the main agent wrote. Analysis runs read-only, and a mode that edits files or runs commands runs only on the user's request.",
+      "description": "Delegate work to Mistral's Vibe CLI, a second coding agent that runs as its own process with its own context window, then report what it found or changed. Use it only where the user names Vibe or Mistral. Vibe suits a question spanning a whole repository, a dependency or a control flow traced across many files, and coding such as implementing a plan file the main agent wrote. Analysis runs read-only, and a mode that edits files or runs commands runs only on the user's request.",
       "skills": ["./"],
       "strict": false
     },
